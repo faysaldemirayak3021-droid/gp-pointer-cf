@@ -1,0 +1,60 @@
+{
+ "siteName": "GP POINTER",
+ "productName": "GP Pointer Dedektör",
+ "shortDesc": "Cebe sığan, sesli uyarılı metal dedektörü. Metale yaklaştıkça bip sesi artar. Algılama mesafesi 2-10 cm.",
+ "boxContents": [
+  "1 adet GP Pointer Dedektör",
+  "Taşıma kılıfı",
+  "Bilek askısı",
+  "9V pil"
+ ],
+ "freeShippingText": "Ücretsiz Kargo",
+ "metaPixelId": "",
+ "seller": {
+  "name": "Feleknaz Demirayak",
+  "taxOffice": "Zincirlikuyu Vergi Dairesi",
+  "nace": "478302",
+  "taxNo": "[DOLDURULACAK - VERGİ/TCKN GİRİNİZ]",
+  "address": "[DOLDURULACAK - RESMİ ADRES GİRİNİZ]",
+  "phone": "[DOLDURULACAK - İLETİŞİM TELEFONU GİRİNİZ]",
+  "email": "[DOLDURULACAK - İLETİŞİM E-POSTASI GİRİNİZ]"
+ },
+ "images": [],
+ "legalNote": "Bu metin taslaktır; yayından önce hukuki inceleme gerekir.",
+ "legal": {
+  "kvkk": [
+   "KVKK Aydınlatma Metni",
+   "Veri sorumlusu: {name}, {address}. Sipariş verileriniz siparişi işlemek ve teslim etmek amacıyla işlenir. Haklarınız için {email} adresine yazabilirsiniz."
+  ],
+  "gizlilik": [
+   "Gizlilik Politikası",
+   "Ödeme yalnızca kapıda yapılır; sitemizde kart bilgisi alınmaz. Verileriniz yalnızca sipariş ve teslimat için kullanılır."
+  ],
+  "cerez": [
+   "Çerez Politikası",
+   "Zorunlu olmayan pazarlama çerezleri ve Meta Pixel yalnızca onay verirseniz çalışır."
+  ],
+  "hizmet": [
+   "Hizmet Şartları",
+   "Bu site GP Pointer Dedektör satışı içindir. Ürün hobi amaçlı kullanım içindir; yasal düzenlemelere uyulması kullanıcının sorumluluğundadır."
+  ],
+  "iletisim": [
+   "İletişim Bilgileri",
+   "{name} - {taxOffice} - Vergi No/TCKN: {taxNo} - {address} - {phone} - {email}"
+  ],
+  "onbilgi": [
+   "Ön Bilgilendirme Formu",
+   "Satıcı: {name}, {address}. Ürün: GP Pointer Dedektör. Fiyat ve ödeme bilgisi sipariş ekranında gösterilir. [DOLDURULACAK - cayma hakkı, teslimat süresi, şikayet başvuru bilgileri]"
+  ],
+  "mesafeli": [
+   "Mesafeli Satış Sözleşmesi",
+   "Taraflar: Satıcı {name}; Alıcı sipariş formundaki kişi. [DOLDURULACAK - sözleşme maddeleri, cayma ve iade koşulları]"
+  ]
+ },
+ "pricing": {
+  "list": 2399,
+  "single": 1999,
+  "doubleTotal": 3598
+ },
+ "infoText": "Ürününüzü teslim alırken ödeme yapın."
+}

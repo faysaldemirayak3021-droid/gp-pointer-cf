@@ -40,7 +40,7 @@ function setupForm() {
   $('phone').addEventListener('input', () => { $('phone').value = $('phone').value.replace(/[^\d+\s]/g, '').slice(0, 14); });
 }
 async function init() {
-  try { C = await (await fetch('/api/get-content')).json(); } catch (e) { C = await (await fetch('/api/get-content')).json(); }
+  try { C = await (await fetch('/api/get-content')).json(); } catch (e) { C = await (await fetch('products-config.json')).json(); }
   if (!C.packages) { const p = C.pricing, pc = (a, o) => (o > a ? Math.round((1 - a / o) * 100) : 0), o2 = p.list * 2; C.packages = [{ id: '1', label: '1 Adet GP POINTER', qty: 1, total: p.single, old: p.list > p.single ? p.list : 0, badge: pc(p.single, p.list) ? '%' + pc(p.single, p.list) + ' indirim' : '' }, { id: '2', label: '2 Adet GP POINTER', qty: 2, total: p.doubleTotal, old: o2 > p.doubleTotal ? o2 : 0, badge: pc(p.doubleTotal, o2) ? '%' + pc(p.doubleTotal, o2) + ' indirim' : '' }]; }
   C.images = (C.images || []).map((x) => (typeof x === 'string' ? x : x.id.startsWith('static:') ? x.id.slice(7) : '/api/image?id=' + x.id));
   document.title = C.siteName + ' - ' + C.productName;

@@ -1,0 +1,9 @@
+{
+  "name": "gp-pointer-cf",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "kv_namespaces": [{ "binding": "GP_KV", "id": "3f36fc7b2b794b578a465ed73d56fe84" }],
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

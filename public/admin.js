@@ -1,8 +1,7 @@
 let P = sessionStorage.getItem('ap') || '', D; const MAX = 6, OPEN = new Set(), CH = 3 * 1024 * 1024;
 const $ = (id) => document.getElementById(id), esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const api = (f, o = {}) => fetch('/api/' + f, { ...o, headers: { 'Content-Type': 'application/json', 'x-admin-pass': P } });
-const apiBin = (f, blob, meta) => fetch('/api/' + f, { method: 'POST', body: blob, headers: { 'x-admin-pass': P, 'x-meta': JSON.stringify(meta || {}) } });
-const toBlob = (c) => new Promise((r) => c.toBlob(r, 'image/jpeg', 0.85));
+const upl = (blob, q) => fetch('/api/admin-upload?' + q, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'x-admin-pass': P }, body: blob }).then((r) => r.json());
 async function login() {
   P = $('pw').value || P; const r = await api('admin-save');
   if (!r.ok) return ($('lm').textContent = 'Şifre hatalı ya da ADMIN_PASSWORD tanımlı değil.');
@@ -30,8 +29,9 @@ async function vupload(f) {
   const id = Array.from(crypto.getRandomValues(new Uint8Array(6)), (x) => x.toString(16).padStart(2, '0')).join(''), total = Math.ceil(f.size / CH);
   for (let n = 0; n < total; n++) {
     $('sm').textContent = 'Video yükleniyor: %' + Math.round((n / total) * 100) + ' (sayfayı kapatmayın)';
+    const part = f.slice(n * CH, (n + 1) * CH);
     let r = null;
-    for (let t = 0; t < 3 && !(r && r.ok); t++) { try { r = await (await apiBin('admin-upload', f.slice(n * CH, (n + 1) * CH), { vid: { id, n, total } })).json(); } catch (e) { r = null; } }
+    for (let t = 0; t < 3 && !(r && r.ok); t++) { try { r = await upl(part, 'id=' + id + '&n=' + n + '&total=' + total); } catch (e) { r = null; } }
     if (!r || !r.ok) { $('sm').textContent = ''; alert('Video yüklenemedi: ' + ((r && r.error) || 'bağlantı hatası')); return null; }
   }
   $('sm').textContent = 'Video yüklendi. Şimdi KAYDET\'e basın.'; return id;
@@ -41,17 +41,17 @@ async function bupload(files) {
   grab();
   for (const f of files) {
     if (D.blocks.length >= 4) { alert('En fazla 4 blok eklenebilir.'); break; }
-    let blob;
+    let data;
     if (f.type.startsWith('image/') && f.type !== 'image/gif') {
       const bm = await createImageBitmap(f), k = Math.min(1, 1080 / bm.width), c = document.createElement('canvas'); c.width = bm.width * k; c.height = bm.height * k;
-      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); blob = await toBlob(c);
+      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); data = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
     } else if (f.type.startsWith('video/')) {
       const r = await vupload(f); if (r) D.blocks.push({ id: r, kind: 'video', text: '', visible: true }); continue;
     } else {
       if (f.size > 4.2e6) { alert(f.name + ': dosya 4 MB sınırını aşıyor.'); continue; }
-      blob = f;
+      data = f;
     }
-    const r = await (await apiBin('admin-upload', blob, { purpose: 'block' })).json();
+    const r = await upl(data, 'purpose=block');
     if (r.ok) D.blocks.push({ id: r.id, kind: r.type.startsWith('video') ? 'video' : 'image', text: '', visible: true }); else alert('Yüklenemedi: ' + (r.error || ''));
   }
   render();
@@ -82,7 +82,8 @@ async function upload(files) {
     if (D.images.length >= MAX) { alert('En fazla ' + MAX + ' görsel eklenebilir.'); break; }
     const bm = await createImageBitmap(f), c = document.createElement('canvas'); c.width = c.height = 1080;
     const s = Math.min(bm.width, bm.height); c.getContext('2d').drawImage(bm, (bm.width - s) / 2, (bm.height - s) / 2, s, s, 0, 0, 1080, 1080);
-    const r = await (await apiBin('admin-upload', await toBlob(c), {})).json();
+    const data = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
+    const r = await upl(data, '');
     if (r.ok) D.images.push({ id: r.id, visible: true }); else alert('Yüklenemedi: ' + (r.error || ''));
   }
   render();
