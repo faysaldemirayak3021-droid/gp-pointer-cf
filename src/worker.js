@@ -109,7 +109,7 @@ async function createOrder(req, env, url) {
   if (req.method !== 'POST') return J(405, { error: 'Yöntem desteklenmiyor' });
   const cfg = await loadCfg(env, url);
   let b; try { b = await req.json(); } catch { return J(400, { error: 'Geçersiz istek' }); }
-  if (b.website) return J(200, { ok: true, orderNo: 'X' });
+  if (b.website) return J(200, { ok: true, orderNo: 'X', duplicate: true });
   const s = (v) => String(v || '').trim();
   const f = { name: s(b.name), phone: normPhone(b.phone), city: s(b.city), district: s(b.district), address: s(b.address) };
   if (!/^\S{2,}(\s+\S{2,})+$/.test(f.name)) return J(400, { error: 'Ad ve soyadınızı girin.' });
@@ -124,7 +124,11 @@ async function createOrder(req, env, url) {
       unitPrice: Math.round(pkg.total / pkg.qty), total: pkg.total, shipping: 0, payMethod: 'Kapıda Ödeme', payStatus: 'Kapıda Ödeme', status: 'Teyit Bekliyor',
       source: s(u.source) || 'direct', utmSource: s(u.source), utmCampaign: s(u.campaign), utmContent: s(u.content), utmMedium: s(u.medium), note: '' } });
     if (r.duplicate && !r.same) return J(409, { error: 'Bu sipariş az önce alındı. Ekibimiz sizi arayacak.' });
-    return J(200, { ok: true, orderNo });
+    return J(200, {
+      ok: true,
+      orderNo,
+      duplicate: !!r.duplicate
+    });
   } catch (e) { console.error(e); const why = String((e && e.message) || e).replace(/https?:\S+/g, '[adres]').slice(0, 80); return J(500, { error: 'Siparişiniz kaydedilemedi. Lütfen tekrar deneyin. (Teknik not: ' + why + ')' }); }
 }
 
