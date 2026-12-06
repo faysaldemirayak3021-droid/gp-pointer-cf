@@ -1,9 +1,16 @@
-let C, pkg, utm = {}, reqId;
+let C, pkg, utm = {}, reqId, checkoutTracked = false;
 const $ = (id) => document.getElementById(id), tl = (n) => Number(n).toLocaleString('tr-TR') + ' TL';
 const rand = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
 const q = new URLSearchParams(location.search); reqId = rand();
 ['source', 'campaign', 'content', 'medium'].forEach((k) => (utm[k] = q.get('utm_' + k) || ''));
-const fire = (ev) => window.fbq && fbq('track', ev);
+const fire = (ev, eventID) => {
+  if (!window.fbq) return;
+  if (eventID) {
+    fbq('track', ev, {}, { eventID });
+  } else {
+    fbq('track', ev);
+  }
+};
 function loadPixel() {
   if (!C.metaPixelId || window.fbq) return;
   !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
@@ -38,6 +45,13 @@ function setupForm() {
   FIELDS.forEach((id) => { $(id).insertAdjacentHTML('afterend', '<small class="err"></small>'); $(id).addEventListener('blur', () => chk(id)); });
   $('city').addEventListener('change', () => chk('city'));
   $('phone').addEventListener('input', () => { $('phone').value = $('phone').value.replace(/[^\d+\s]/g, '').slice(0, 14); });
+
+  $('f').addEventListener('focusin', () => {
+    if (!checkoutTracked && window.fbq) {
+      fire('InitiateCheckout');
+      checkoutTracked = true;
+    }
+  });
 }
 async function init() {
   try { C = await (await fetch('/api/get-content')).json(); } catch (e) { C = await (await fetch('products-config.json')).json(); }
@@ -74,7 +88,13 @@ $('f').addEventListener('submit', async (e) => {
       body: JSON.stringify({ name: v('name'), phone: normPhone(v('phone')), city: v('city'), district: v('district'), address: v('address'), packageId: pkg.id, website: v('website'), reqId, utm }) });
     const d = await r.json();
     if (!r.ok || !d.ok) throw new Error(d.error || 'Sipariş kaydedilemedi. Lütfen tekrar deneyin.');
-    const k = 'gp-lead-' + d.orderNo; if (!sessionStorage.getItem(k)) { fire('Lead'); sessionStorage.setItem(k, 1); }
+
+    const k = 'gp-purchase-' + d.orderNo;
+    if (window.fbq && !d.duplicate && !sessionStorage.getItem(k)) {
+      fire('Purchase', d.orderNo);
+      sessionStorage.setItem(k, '1');
+    }
+
     $('ono').textContent = 'Sipariş No: ' + d.orderNo; $('f').hidden = true; $('bar').hidden = true; $('title').hidden = $('desc').hidden = true; $('done').hidden = false; $('done').scrollIntoView({ behavior: 'smooth' });
     reqId = rand();
   } catch (err) { msg(err.message === 'Failed to fetch' ? 'Bağlantı hatası. Lütfen tekrar deneyin.' : err.message, 1); $('btn').disabled = false; }
