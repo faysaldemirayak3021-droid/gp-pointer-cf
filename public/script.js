@@ -56,7 +56,6 @@ async function init() {
   $('pkgs').innerHTML = C.packages.map((p, n) => `<label class="pk"><span class="pl"><input type="radio" name="pk" value="${p.id}" ${n ? '' : 'checked'}> <b>${p.label}</b>${p.badge ? ` <em>${p.badge}</em>` : ''}</span><span class="pr">${p.old ? `<s>${tl(p.old)}</s> ` : ''}<b>${tl(p.total)}</b></span></label>`).join('');
   document.querySelectorAll('[name=pk]').forEach((r) => r.addEventListener('change', sum)); sum();
   const L = [['kvkk', 'KVKK Aydınlatma Metni'], ['cerez', 'Çerez Politikası'], ['iletisim', 'İletişim Bilgileri'], ['onbilgi', 'Ön Bilgilendirme Formu'], ['mesafeli', 'Mesafeli Satış Sözleşmesi'], ['cerez-tercih', 'Çerez Tercihleri']];
-  $('trust').innerHTML = ['🔒 Güvenli bağlantı', 'Kapıda ödeme', C.freeShippingText, 'Telefonla sipariş teyidi'].filter(Boolean).map((x) => `<span>${x}</span>`).join(' ');
   $('links').innerHTML = L.map(([k, t]) => `<a data-k="${k}">${t}</a>`).join(' ');
   $('links').onclick = (e) => e.target.dataset.k && open_(e.target.dataset.k);
   $('ckY').onclick = () => consent('yes'); $('ckN').onclick = () => consent('no');
