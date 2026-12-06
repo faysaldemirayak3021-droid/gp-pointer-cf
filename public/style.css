@@ -29,3 +29,18 @@ form.card button{width:100%;font-size:20px;border-radius:30px;min-height:58px}.s
 
 @media(min-width:900px){main:has(>#L){max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px;align-items:start;padding:24px}#R{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}#R h1{margin-top:0}#bar{display:none}body{padding-bottom:0}}
 .pr{white-space:nowrap}
+
+/* Sipariş kartı: daha küçük yazılar */
+form.card{padding:16px}
+#pn{font-size:17px}
+.big{font-size:30px;letter-spacing:-.5px}.big s{font-size:16px}
+.free{font-size:15px}
+form.card h3{font-size:17px;margin:18px 0 8px;padding-top:14px}
+.fld{padding:8px 12px;margin-bottom:10px;border-radius:14px}
+.fld label{font-size:12px}
+.fld input,.fld select,.fld textarea{font-size:16px}
+form.card .pk{padding:11px 12px;font-size:15px;border-radius:14px}
+.pk em{font-size:12px}.pk s,.pr s{font-size:13px}
+.pay{padding:12px}.pay b{font-size:17px}.pay small{font-size:13px}
+form.card button{font-size:17px;min-height:52px}
+.safe{font-size:13px}
