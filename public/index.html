@@ -1,0 +1,18 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GP POINTER</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b id="brand">GP POINTER</b><span id="ship"></span></header>
+<main><div id="L"><div id="gallery"></div><div id="blocks"></div></div><div id="R"><h1 id="title"></h1><p id="desc"></p><ul id="box"></ul>
+<form id="f" class="card" novalidate><div class="top"><b id="pn"></b><div id="bigp" class="big"></div><div class="free" id="free">Ücretsiz Kargo</div></div>
+<h3>Paket seçin</h3><div id="pkgs"></div>
+<h3>Teslimat bilgileri</h3>
+<div class="fld"><label for="name">Ad Soyad</label><input id="name" placeholder="Adınız ve soyadınız" autocomplete="name"></div>
+<div class="fld"><label for="phone">Telefon</label><input id="phone" type="tel" inputmode="tel" placeholder="05xx xxx xx xx" autocomplete="tel"></div>
+<div class="two"><div class="fld"><label for="city">İl</label><select id="city" ></select></div><div class="fld"><label for="district">İlçe</label><input id="district" placeholder="İlçenizi yazın"></div></div>
+<div class="fld"><label for="address">Açık adres</label><textarea id="address" rows="2" placeholder="Mahalle, sokak, bina ve daire numarası"></textarea></div>
+<input id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<h3>Ödeme yöntemi</h3><label class="pay"><input type="radio" name="pay" value="cod" checked><span><b>Kapıda Ödeme</b><small id="info"></small></span></label>
+<button id="btn" type="submit">SİPARİŞİ TAMAMLA</button><p id="msg" role="alert"></p><p class="safe">Siparişiniz güvenli şekilde kaydedilir.</p></form>
+<section id="done" class="card" hidden><div class="tick">✓</div><h2>Siparişiniz Tamamlandı!</h2><p class="thx">Bizi tercih ettiğiniz için teşekkür ederiz.</p><p class="sub">Siparişiniz başarıyla alınmıştır. Ekibimiz en kısa sürede sizinle iletişime geçerek siparişinizi ve teslimat bilgilerinizi teyit edecektir.</p><span class="pill">Kapıda ödeme</span><small id="ono"></small></section></div></main>
+<footer><div id="trust"></div><div id="links"></div></footer><a id="bar" href="#f">SİPARİŞ VER</a>
+<div id="ck" hidden><p>Pazarlama çerezleri ve Meta Pixel için onayınızı istiyoruz.</p><button id="ckY">Kabul Et</button><button id="ckN">Reddet</button></div>
+<dialog id="dlg"><h3 id="dt"></h3><p id="db"></p><small id="dn"></small><br><button onclick="dlg.close()">Kapat</button></dialog>
+<script src="script.js"></script></body></html>
